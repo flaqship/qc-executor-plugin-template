@@ -119,6 +119,15 @@ For worked examples, see the in-tree backends in the framework repo:
 [Qiskit](https://github.com/flaqship/qc-executor/tree/main/src/qc_executor/qiskit),
 [Pauli propagation](https://github.com/flaqship/qc-executor/tree/main/src/qc_executor/pauli_propagation).
 
+After finishing the implementation you might use the renaming script in the setup folder.
+
+```bash
+uv run --no-project setup/rename.py <backend_name> <backend_type> <backend_alias>
+```
+
+Use `--no-project` to automate the renaming without building the project first.
+Also replace the arguments with your backend names and use the naming conventions from above.
+
 ## Testing your plugin
 
 ```bash
