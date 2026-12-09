@@ -51,6 +51,15 @@ Every occurrence of `mybackend` / `MyBackend` / `qc-executor-mybackend` /
    - Import name — for example `qc_executor_acmesim` (snake-case, must be a
      valid Python identifier).
    - Short backend name — for example `acmesim` (used in `Executor.create("acmesim")`).
+2. Use the renaming script after implementing everything:
+
+   ```bash
+   uv run --no-project setup/rename.py <BackendType> <backend_name>
+   ```
+
+   Use `--no-project` to automate the renaming without building the project first.
+   Also replace the arguments with your backend names and use the naming conventions from [below](#backend-object-convention).
+<!--
 2. **Rename the source package directory:**
    `src/qc_executor_mybackend/` → `src/qc_executor_<your-name>/`.
 3. **Rename module files** inside `src/qc_executor_<your-name>/`:
@@ -63,7 +72,8 @@ Every occurrence of `mybackend` / `MyBackend` / `qc-executor-mybackend` /
 
    Note that `qc_executor` / `qc-executor` on their own refer to the framework
    and must **not** be renamed.
-5. **Update author / homepage / contact info** in `pyproject.toml`,
+-->
+3. **Update author / homepage / contact info** in `pyproject.toml`,
    `SECURITY.md`, `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/config.yml`.
 6. **Update `LICENSE.txt`** — fill in the `Copyright [yyyy] [name of copyright
    owner]` line with your name and year (or replace the file entirely if you
@@ -118,15 +128,6 @@ For worked examples, see the in-tree backends in the framework repo:
 [PennyLane](https://github.com/flaqship/qc-executor/tree/main/src/qc_executor/pennylane),
 [Qiskit](https://github.com/flaqship/qc-executor/tree/main/src/qc_executor/qiskit),
 [Pauli propagation](https://github.com/flaqship/qc-executor/tree/main/src/qc_executor/pauli_propagation).
-
-After finishing the implementation you might use the renaming script in the setup folder.
-
-```bash
-uv run --no-project setup/rename.py <backend_name> <backend_type> <backend_alias>
-```
-
-Use `--no-project` to automate the renaming without building the project first.
-Also replace the arguments with your backend names and use the naming conventions from above.
 
 ## Testing your plugin
 
